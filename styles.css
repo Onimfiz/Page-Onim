@@ -1,0 +1,826 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+:root {
+    --color-principal: #b22222;
+    --color-secundario: #f4c430;
+    --color-texto: #333;
+}
+
+/* HEADER */
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: var(--color-secundario);
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* HERO */
+.hero {
+     background: url("https://img.freepik.com/vector-premium/bendicion-ano-nuevo-chino-escritos-caracteres_554278-2361.jpg") center/cover no-repeat;
+     color: white;
+     text-align: center;
+     padding: 5rem 2rem;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     min-height: 60vh;
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: black;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: black;
+}
+
+.btn {
+    background: var(--color-secundario);
+    color: #333;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    display: inline-block;
+}
+
+.btn:hover,
+.btn:focus {
+    background: #e0b020;
+    transform: translateY(-2px);
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+/* BENEFICIOS */
+.beneficios {
+    padding: 3rem 2rem;
+    background: #fff;
+    text-align: center;
+}
+
+.beneficios h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--color-principal);
+}
+
+.beneficios-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.beneficio {
+    flex: 1 1 250px;
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.beneficio:hover {
+    transform: translateY(-5px);
+}
+
+.beneficio h3 {
+    margin-bottom: 1rem;
+    color: var(--color-secundario);
+}
+
+/* MENU */
+.menu {
+    padding: 3rem 2rem;
+    background: #fdf2f2;
+    text-align: center;
+}
+
+.menu h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--color-principal);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.plato {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.plato:hover {
+    transform: translateY(-5px);
+}
+
+.plato img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.plato h3 { 
+    margin: 1rem 0 0.5rem;
+    color: var(--color-secundario);
+    padding: 0 1rem;
+}
+
+.plato p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+}
+
+.plato p:last-child {
+    padding-bottom: 1rem;
+}
+
+/* TESTIMONIOS */
+.testimonios {
+    padding: 3rem 2rem;
+    background: #fff;
+    text-align: center;
+}
+
+.testimonios h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--color-principal);
+}
+
+.testimonios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.testimonio {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.testimonio:hover {
+    transform: translateY(-3px);
+}
+
+.testimonio img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+/* RESERVA */
+.reserva {
+    background: #fdf2f2;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.reserva h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--color-principal);
+}
+
+.form-reserva {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.form-reserva label {
+    text-align: left;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-reserva input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-reserva input:focus {
+    outline: none;
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 2px rgba(178, 34, 34, 0.2);
+}
+
+.btn-reservar {
+    background: var(--color-principal);
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.btn-reservar:hover,
+.btn-reservar:focus {
+    background: #8b1a1a;
+    transform: translateY(-2px);
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+/* FOOTER */
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer h3 {
+  color: var(--color-secundario);
+  margin-bottom: 1rem;
+}
+
+.footer h4 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--color-principal);
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer ul li {
+  margin: 0.5rem 0;
+}
+
+.footer ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 0.25rem;
+}
+
+.footer ul li a:hover,
+.footer ul li a:focus {
+  color: var(--color-secundario);
+  outline: 1px solid var(--color-secundario);
+  border-radius: 3px;
+}
+
+.copy {
+  border-top: 1px solid #333;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: #aaa;
+  margin-top: 2rem;
+}
+
+/* ===== MEDIA QUERIES RESPONSIVE ===== */
+
+/* Tablets (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .beneficios-container {
+        gap: 1.5rem;
+    }
+    
+    .menu-grid,
+    .testimonios-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Móviles (320px - 480px) */
+@media screen and (max-width: 480px) {
+    header {
+        padding: 0.8rem;
+    }
+    
+    nav h1 {
+        font-size: 1.2rem;
+    }
+    
+    nav ul {
+        font-size: 0.85rem;
+        gap: 0.5rem;
+    }
+    
+    nav ul li a {
+        padding: 0.4rem 0.6rem;
+    }
+    
+    .hero {
+        padding: 2rem 1rem;
+        min-height: 40vh;
+    }
+    
+    .hero h2 {
+        font-size: 1.6rem;
+        line-height: 1.2;
+        margin-bottom: 0.8rem;
+    }
+    
+    .hero p {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .beneficios,
+    .menu,
+    .testimonios,
+    .reserva {
+        padding: 2rem 0.8rem;
+    }
+    
+    .beneficios h2,
+    .menu h2,
+    .testimonios h2,
+    .reserva h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .beneficio,
+    .testimonio {
+        padding: 1.2rem;
+    }
+    
+    .beneficio h3 {
+        font-size: 1.1rem;
+    }
+    
+    .plato h3 {
+        font-size: 1.1rem;
+    }
+    
+    .plato p {
+        font-size: 0.85rem;
+    }
+    
+    .form-reserva {
+        padding: 1.5rem;
+        margin: 0 0.5rem;
+        gap: 12px;
+    }
+    
+    .form-reserva input,
+    .btn-reservar {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+    
+    .footer {
+        padding: 2rem 1rem;
+    }
+    
+    .footer h3,
+    .footer h4 {
+        font-size: 1.1rem;
+    }
+    
+    .footer p {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== MEJORAS DE ACCESIBILIDAD ===== */
+
+*:focus {
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* Skip link para navegación por teclado */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--color-principal);
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 2000;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+/* Mejor contraste para textos importantes */
+.plato strong,
+.testimonio strong {
+    color: var(--color-principal);
+}
+
+/* Estados hover más claros */
+.beneficio:hover,
+.plato:hover,
+.testimonio:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+}
+
+/* Transiciones suaves para mejor UX */
+.beneficio,
+.plato,
+.testimonio {
+    transition: all 0.3s ease;
+}
+
+/* Accesibilidad para imágenes */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Estados de focus para elementos interactivos */
+button:focus,
+input:focus,
+a:focus {
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 2px;
+}
+
+/* Mejora de legibilidad */
+p {
+    max-width: 65ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Espaciado consistente */
+section {
+    scroll-margin-top: 80px; /* Para navegación suave con header sticky */
+}
+/* ===== HU1: GALERÍA DE FOTOS ===== */
+.galeria {
+    padding: 3rem 2rem;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.galeria h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-principal);
+}
+
+.galeria-descripcion {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.foto-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.foto-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.foto-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.foto-info {
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.foto-info h3 {
+    color: var(--color-principal);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.foto-info p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Media queries para la galería */
+@media screen and (max-width: 768px) {
+    .galeria {
+        padding: 2rem 1rem;
+    }
+    
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .foto-item img {
+        height: 200px;
+    }
+    
+    .foto-info {
+        padding: 1.2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .galeria {
+        padding: 2rem 0.8rem;
+    }
+    
+    .galeria h2 {
+        font-size: 1.6rem;
+    }
+    
+    .galeria-descripcion {
+        font-size: 1rem;
+    }
+    
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    
+    .foto-item img {
+        height: 180px;
+    }
+    
+    .foto-info {
+        padding: 1rem;
+    }
+    
+    .foto-info h3 {
+        font-size: 1.1rem;
+    }
+}
+
+/* ===== HU2: INFORMACIÓN DE HORARIOS Y UBICACIÓN ===== */
+.info-horarios {
+    padding: 3rem 2rem;
+    background: #fff;
+    text-align: center;
+}
+
+.info-horarios h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-principal);
+}
+
+.info-descripcion {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.info-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    flex: 1 1 300px;
+    background: #fdf2f2;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    text-align: left;
+    border: 2px solid transparent;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-color: var(--color-secundario);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.info-card h3 {
+    color: var(--color-principal);
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.horarios-detalle p,
+.delivery-detalle p,
+.ubicacion-detalle p {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.horarios-detalle p:first-of-type,
+.delivery-detalle p:first-of-type,
+.ubicacion-detalle p:first-of-type {
+    color: var(--color-principal);
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+.horarios-nota {
+    background: var(--color-secundario);
+    color: #333;
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    margin-top: 1rem !important;
+    text-align: center;
+}
+
+.ubicacion-detalle a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.ubicacion-detalle a:hover,
+.ubicacion-detalle a:focus {
+    text-decoration: underline;
+    color: #8b1a1a;
+}
+
+/* Media queries específicas para info-horarios */
+@media screen and (max-width: 768px) {
+    .info-horarios {
+        padding: 2rem 1rem;
+    }
+    
+    .info-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .info-card {
+        flex: 1 1 auto;
+        padding: 1.5rem;
+        text-align: center;
+    }
+    
+    .info-card h3 {
+        font-size: 1.2rem;
+    }
+    
+    .info-icon {
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .info-horarios {
+        padding: 2rem 0.8rem;
+    }
+    
+    .info-horarios h2 {
+        font-size: 1.6rem;
+    }
+    
+    .info-descripcion {
+        font-size: 1rem;
+    }
+    
+    .info-card {
+        padding: 1.2rem;
+    }
+    
+    .info-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .horarios-detalle p,
+    .delivery-detalle p,
+    .ubicacion-detalle p {
+        font-size: 0.9rem;
+    }
+    
+    .horarios-nota {
+        font-size: 0.9rem;
+        padding: 0.4rem;
+    }
+}
